@@ -1,7 +1,11 @@
+INSTALL_FLAG := node_modules/.install
+
 .PHONY: install
-install:
+install: $(INSTALL_FLAG)
+$(INSTALL_FLAG): package.json Makefile
 	npm install --no-save @playwright/test
 	npx playwright install chromium
+	@ touch $(INSTALL_FLAG)
 
 .PHONY: all
 all: format build test
@@ -31,19 +35,9 @@ run:
 
 .PHONY: build
 build: images/favicon.ico
-images/favicon.ico: src/logo.png
-	rm -f images/*.png images/*.ico
-	npx --yes pwa-asset-generator@latest src/logo.png images \
-		--icon-only \
-		--favicon \
-		--type png \
-		--padding "0" \
-		--opaque true \
-		--background "#e9e1c2" \
-		--manifest images/site.webmanifest \
-		--path /images \
-		--path-override /images
-	convert images/favicon-196.png -define icon:auto-resize=48,32,16 images/favicon.ico
+
+images/favicon.ico: src/logo.png scripts/build-icons.sh
+	scripts/build-icons.sh
 
 .PHONY: clean
 clean:

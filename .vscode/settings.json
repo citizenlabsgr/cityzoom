@@ -5,18 +5,20 @@
     "geosearch",
     "linecap",
     "linejoin",
+    "magick",
     "moveend",
     "nodemon",
     "onclick",
+    "pitchDrag",
+    "rotateControl",
+    "roundrectangle",
+    "shiftKeyRotate",
     "showlocation",
     "stylesheet",
+    "touchRotate",
     "VIEWPORTS",
     "xdactz",
-    "zoomend",
-    "touchRotate",
-    "shiftKeyRotate",
-    "pitchDrag",
-    "rotateControl"
+    "zoomend"
   ],
   "djlint.showInstallError": false
 }
