@@ -4,7 +4,7 @@ install:
 	npx playwright install chromium
 
 .PHONY: all
-all: format test
+all: format build test
 
 .PHONY: format
 format:
@@ -28,6 +28,22 @@ dev: install
 .PHONY: run
 run:
 	npx --yes live-server --no-browser --watch=index.html,src
+
+.PHONY: build
+build: images/favicon.ico
+images/favicon.ico: src/logo.png
+	rm -f images/*.png images/*.ico
+	npx --yes pwa-asset-generator@latest src/logo.png images \
+		--icon-only \
+		--favicon \
+		--type png \
+		--padding "0" \
+		--opaque true \
+		--background "#e9e1c2" \
+		--manifest images/site.webmanifest \
+		--path /images \
+		--path-override /images
+	convert images/favicon-196.png -define icon:auto-resize=48,32,16 images/favicon.ico
 
 .PHONY: clean
 clean:
