@@ -8,7 +8,7 @@ $(INSTALL_FLAG): package.json Makefile
 	@ touch $(INSTALL_FLAG)
 
 .PHONY: all
-all: format build test
+all: build format test
 
 .PHONY: format
 format:
